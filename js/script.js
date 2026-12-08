@@ -40,19 +40,44 @@ if (hour < 12) {
 console.log(greeting + " Chào mừng bạn đến với website của Minh.");
 // ===== DARK / LIGHT MODE =====
 
-const themeButton = document.createElement("button");
 
-themeButton.innerHTML = "☀️";
-themeButton.className = "theme-button";
+// ===== LƯU VÀ DUY TRÌ CHẾ ĐỘ SÁNG / TỐI =====
 
-document.body.appendChild(themeButton);
+document.addEventListener("DOMContentLoaded", function () {
 
-themeButton.addEventListener("click", function () {
-    document.body.classList.toggle("light-mode");
+    const themeButton = document.querySelector(".theme-button");
 
-    if (document.body.classList.contains("light-mode")) {
-        themeButton.innerHTML = "🌙";
-    } else {
-        themeButton.innerHTML = "☀️";
+    // Lấy chế độ đã lưu
+    const savedTheme = localStorage.getItem("websiteTheme") || "dark";
+
+    // Áp dụng chế độ đã lưu
+    document.body.classList.toggle(
+        "light-mode",
+        savedTheme === "light"
+    );
+
+    // Cập nhật biểu tượng nút
+    if (themeButton) {
+        themeButton.textContent =
+            savedTheme === "light" ? "☀️" : "🌙";
+
+        // Chuyển đổi giao diện khi nhấn nút
+        themeButton.addEventListener("click", function () {
+
+            const isLight = document.body.classList.toggle("light-mode");
+
+            // Lưu lựa chọn vào trình duyệt
+            localStorage.setItem(
+                "websiteTheme",
+                isLight ? "light" : "dark"
+            );
+
+            // Cập nhật biểu tượng
+            themeButton.textContent = isLight ? "☀️" : "🌙";
+
+        });
     }
+
 });
+
+
