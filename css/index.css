@@ -1040,3 +1040,13 @@ body.light-mode .memory-card {
     background: #ffffff;
     color: #1e293b;
 }
+
+/* ===== SỬA MÀU MENU Ở CHẾ ĐỘ SÁNG ===== */
+
+body.light-mode .nav-links a {
+    color: #1e293b;
+}
+
+body.light-mode .nav-links a:hover {
+    color: #0284c7;
+}
