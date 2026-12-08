@@ -1050,3 +1050,75 @@ body.light-mode .nav-links a {
 body.light-mode .nav-links a:hover {
     color: #0284c7;
 }
+
+/* =====================================
+   CẢI THIỆN ĐỘ RÕ CHỮ TRONG CHẾ ĐỘ SÁNG
+===================================== */
+
+/* Chữ giới thiệu ở trang chủ */
+body.light-mode .hero h2 {
+    color: #334155;
+}
+
+body.light-mode .hero-text > p:not(.welcome) {
+    color: #475569;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+/* Chữ mô tả đầu các trang */
+body.light-mode .page-title > p:last-child {
+    color: #475569;
+    font-size: 18px;
+}
+
+/* Trang bản thân */
+body.light-mode .info-card p {
+    color: #475569;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Trang trường THPT */
+body.light-mode .school-content p {
+    color: #475569;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+/* Trang kỷ niệm */
+body.light-mode .memory-card p {
+    color: #475569;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Trang sở thích */
+body.light-mode .hobby-card p {
+    color: #475569;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Trang thể thao */
+body.light-mode .sport-card p {
+    color: #475569;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Trang liên hệ */
+body.light-mode .contact-content > p:not(.welcome) {
+    color: #475569;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+body.light-mode .contact-list p {
+    color: #334155;
+}
+
+/* Tiêu đề phụ trong các trang */
+body.light-mode .hero h2 {
+    font-weight: 700;
+}
