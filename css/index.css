@@ -1121,3 +1121,9 @@ body.light-mode .contact-list p {
 body.light-mode .hero h2 {
     font-weight: 700;
 }
+.logo img {
+    width: 190px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
