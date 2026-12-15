@@ -1284,3 +1284,24 @@ body.light-mode .activity-content p {
 .about-photo img:active {
     transform: scale(1.02);
 }
+
+/* Liên kết YouTube trong mục Âm nhạc */
+.music-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.music-link-text {
+    display: inline-block;
+    margin-top: 15px;
+    color: #38bdf8;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.music-card:hover .music-link-text {
+    color: #67e8f9;
+    transform: translateX(5px);
+}
