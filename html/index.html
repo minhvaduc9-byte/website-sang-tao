@@ -1,29 +1,401 @@
+
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Trang cá nhân - Vũ Công Minh</title>
+    <title>Vũ Công Minh | Personal Portfolio</title>
 
     <link rel="stylesheet" href="../css/index.css">
+
+    <style>
+        /* ==================================
+           TRANG CHỦ - PERSONAL PORTFOLIO
+        ================================== */
+
+        .home-container {
+            width: min(1150px, 90%);
+            margin: auto;
+        }
+
+        /* HERO SECTION */
+
+        .home-hero {
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 50px;
+            padding: 65px 0;
+        }
+
+        .home-content .welcome {
+            color: #38bdf8;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 18px;
+        }
+
+        .home-content h1 {
+            font-size: clamp(38px, 5vw, 65px);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .home-content h1 span {
+            color: #38bdf8;
+        }
+
+        .home-subtitle {
+            font-size: 21px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .home-description {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #cbd5e1;
+            max-width: 620px;
+            margin-bottom: 30px;
+        }
+
+        .home-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .home-btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        .home-btn-primary {
+            background: #38bdf8;
+            color: #0f172a;
+            border: 2px solid #38bdf8;
+        }
+
+        .home-btn-primary:hover {
+            background: transparent;
+            color: #38bdf8;
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .home-btn-outline {
+            color: #38bdf8;
+            border: 2px solid #38bdf8;
+        }
+
+        .home-btn-outline:hover {
+            background: #38bdf8;
+            color: #0f172a;
+            transform: translateY(-4px);
+        }
+
+        /* ẢNH ĐẠI DIỆN */
+
+        .home-image {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .home-image::before {
+            content: "";
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: rgba(56, 189, 248, 0.15);
+            filter: blur(45px);
+            z-index: 0;
+        }
+
+        .home-image img {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 340px);
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 30px;
+            border: 3px solid #38bdf8;
+            box-shadow: 0 0 35px rgba(56, 189, 248, 0.25);
+            animation: homeFloating 4s ease-in-out infinite;
+            transition: 0.5s ease;
+        }
+
+        .home-image img:hover {
+            transform: scale(1.06) rotate(2deg);
+            box-shadow: 0 0 45px rgba(56, 189, 248, 0.6);
+        }
+
+        @keyframes homeFloating {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* THÔNG TIN NHANH */
+
+        .home-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 15px 0 75px;
+        }
+
+        .home-stat {
+            text-align: center;
+            padding: 23px 15px;
+            background: #1e293b;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 15px;
+            transition: 0.3s ease;
+        }
+
+        .home-stat:hover {
+            transform: translateY(-6px);
+            border-color: #38bdf8;
+        }
+
+        .home-stat h3 {
+            color: #38bdf8;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .home-stat p {
+            color: #cbd5e1;
+        }
+
+        /* SECTION CHUNG */
+
+        .home-section {
+            padding: 45px 0 65px;
+        }
+
+        .home-section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .home-section-title .small-title {
+            color: #38bdf8;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .home-section-title h2 {
+            font-size: clamp(27px, 4vw, 36px);
+            margin-bottom: 12px;
+        }
+
+        .home-section-title p {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        /* THẺ GIỚI THIỆU */
+
+        .home-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .home-card {
+            display: block;
+            padding: 28px;
+            background: #1e293b;
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            border-radius: 18px;
+            text-decoration: none;
+            color: #f8fafc;
+            transition: 0.35s ease;
+        }
+
+        .home-card:hover {
+            transform: translateY(-9px);
+            border-color: #38bdf8;
+            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.13);
+        }
+
+        .home-card-icon {
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .home-card h3 {
+            color: #38bdf8;
+            font-size: 21px;
+            margin-bottom: 13px;
+        }
+
+        .home-card p {
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 17px;
+        }
+
+        .home-card span {
+            color: #38bdf8;
+            font-weight: 700;
+        }
+
+        /* ĐỊNH HƯỚNG */
+
+        .home-goal {
+            margin: 35px 0 70px;
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            background: linear-gradient(
+                135deg,
+                rgba(14, 116, 144, 0.25),
+                #1e293b
+            );
+        }
+
+        .home-goal .goal-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .home-goal h2 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .home-goal p {
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.9;
+            color: #cbd5e1;
+        }
+
+        /* CHẾ ĐỘ SÁNG */
+
+        body.light-mode .home-description,
+        body.light-mode .home-section-title p {
+            color: #475569;
+        }
+
+        body.light-mode .home-stat,
+        body.light-mode .home-card {
+            background: #ffffff;
+            color: #1e293b;
+            border-color: #dbeafe;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        body.light-mode .home-stat p,
+        body.light-mode .home-card p {
+            color: #475569;
+        }
+
+        body.light-mode .home-goal {
+            background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+        }
+
+        body.light-mode .home-goal p {
+            color: #334155;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .home-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .home-image {
+                grid-row: 1;
+            }
+
+            .home-buttons {
+                justify-content: center;
+            }
+
+            .home-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .home-container {
+                width: 92%;
+            }
+
+            .home-hero {
+                padding: 40px 0;
+            }
+
+            .home-stats {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .home-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .home-image img {
+                width: min(85%, 290px);
+            }
+
+            .home-goal {
+                padding: 28px 20px;
+            }
+        }
+
+        /* Hạn chế chuyển động nếu người dùng yêu cầu */
+        @media (prefers-reduced-motion: reduce) {
+            .home-image img {
+                animation: none;
+            }
+
+            .home-card,
+            .home-btn,
+            .home-stat {
+                transition: none;
+            }
+        }
+    </style>
+
 </head>
-    
 
 <body>
 
-    <!-- Thanh điều hướng -->
+    <!-- THANH ĐIỀU HƯỚNG -->
+
     <header>
         <nav class="navbar">
 
             <div class="logo">
-    <a href="index.html">
-        <img src="../images/logo.png" alt="Logo Công Minh">
-    </a>
-</div>
+                <a href="index.html">
+                    <img src="../images/logo.png" alt="Logo Công Minh">
+                </a>
+            </div>
 
             <ul class="nav-links">
-                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="index.html" aria-current="page">Trang chủ</a></li>
                 <li><a href="about.html">Bản thân</a></li>
                 <li><a href="school.html">Trường THPT</a></li>
                 <li><a href="hobbies.html">Sở thích</a></li>
@@ -34,56 +406,208 @@
     </header>
 
 
-    <!-- Nội dung trang chủ -->
+    <!-- NỘI DUNG TRANG CHỦ -->
+
     <main>
 
-        <section class="hero">
+        <div class="home-container">
 
-            <div class="hero-text">
+            <!-- HERO -->
 
-                <p class="welcome">
-                    XIN CHÀO, MÌNH LÀ
-                </p>
+            <section class="home-hero">
 
-                <h1>VŨ CÔNG MINH</h1>
+                <div class="home-content">
 
-                <h2>Sinh viên Công nghệ thông tin - TRƯỜNG ĐẠI HỌC HẢI PHÒNG</h2>
+                    <p class="welcome">
+                        XIN CHÀO, MÌNH LÀ
+                    </p>
 
-                <p>
-                    Chào mừng bạn đến với website cá nhân của mình.
-                    Đây là nơi mình chia sẻ một chút thông tin về bản thân,
-                    ngôi trường THPT đã từng học, sở thích và những môn thể thao yêu thích.
-                </p>
+                    <h1>
+                        VŨ CÔNG <span>MINH</span>
+                    </h1>
 
-                <a href="about.html" class="btn">
-                    Tìm hiểu về mình
-                </a>
+                    <h2 class="home-subtitle">
+                        Sinh viên Công nghệ thông tin
+                    </h2>
 
-            </div>
+                    <p class="home-description">
+                        Chào mừng bạn đến với website cá nhân của mình.
+                        Mình hiện đang học tập tại Trường Đại học Hải Phòng.
+                        Đây là nơi mình chia sẻ về bản thân, quá trình học tập,
+                        ngôi trường THPT đã từng theo học, sở thích và những
+                        môn thể thao yêu thích.
+                    </p>
 
+                    <div class="home-buttons">
 
-            <div class="hero-image">
+                        <a href="about.html" class="home-btn home-btn-primary">
+                            Tìm hiểu về mình →
+                        </a>
 
-                <div class="avatar-placeholder">
-                    
-                    <img src="../images/anh AI.png" alt="">
+                        <a href="hobbies.html" class="home-btn home-btn-outline">
+                            Khám phá sở thích
+                        </a>
+
+                    </div>
+
                 </div>
 
-            </div>
 
-        </section>
+                <div class="home-image">
+
+                    <img
+                        src="../images/anh AI.png"
+                        alt="Ảnh đại diện của Vũ Công Minh"
+                    >
+
+                </div>
+
+            </section>
+
+
+            <!-- THÔNG TIN NHANH -->
+
+            <section class="home-stats">
+
+                <div class="home-stat">
+                    <h3>🎓</h3>
+                    <p>Đại học Hải Phòng</p>
+                </div>
+
+                <div class="home-stat">
+                    <h3>💻</h3>
+                    <p>Công nghệ thông tin</p>
+                </div>
+
+                <div class="home-stat">
+                    <h3>🚀</h3>
+                    <p>Không ngừng học hỏi</p>
+                </div>
+
+            </section>
+
+
+            <!-- KHÁM PHÁ WEBSITE -->
+
+            <section class="home-section">
+
+                <div class="home-section-title">
+
+                    <p class="small-title">EXPLORE MY WEBSITE</p>
+
+                    <h2>Khám phá về tôi</h2>
+
+                    <p>
+                        Tìm hiểu thêm về những điều tạo nên con người tôi.
+                    </p>
+
+                </div>
+
+
+                <div class="home-cards">
+
+                    <!-- BẢN THÂN -->
+
+                    <a href="about.html" class="home-card">
+
+                        <div class="home-card-icon">👨‍💻</div>
+
+                        <h3>Giới thiệu bản thân</h3>
+
+                        <p>
+                            Tìm hiểu thông tin cá nhân, kỹ năng,
+                            quá trình học tập và mục tiêu tương lai.
+                        </p>
+
+                        <span>Tìm hiểu thêm →</span>
+
+                    </a>
+
+
+                    <!-- TRƯỜNG HỌC -->
+
+                    <a href="school.html" class="home-card">
+
+                        <div class="home-card-icon">🏫</div>
+
+                        <h3>Ngôi trường của tôi</h3>
+
+                        <p>
+                            Khám phá những thông tin và kỷ niệm
+                            về ngôi trường THPT mà tôi từng theo học.
+                        </p>
+
+                        <span>Khám phá ngay →</span>
+
+                    </a>
+
+
+                    <!-- SỞ THÍCH -->
+
+                    <a href="hobbies.html" class="home-card">
+
+                        <div class="home-card-icon">🎧</div>
+
+                        <h3>Sở thích cá nhân</h3>
+
+                        <p>
+                            Cùng khám phá những hoạt động tôi yêu thích
+                            trong thời gian học tập và giải trí.
+                        </p>
+
+                        <span>Xem sở thích →</span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- MỤC TIÊU TƯƠNG LAI -->
+
+            <section class="home-goal">
+
+                <div class="goal-icon">🎯</div>
+
+                <h2>Định hướng tương lai</h2>
+
+                <p>
+                    Với niềm yêu thích Công nghệ thông tin, mình mong muốn
+                    không ngừng trau dồi kiến thức, nâng cao kỹ năng lập trình
+                    và trải nghiệm những công nghệ mới. Mục tiêu của mình là
+                    trở thành một lập trình viên có chuyên môn tốt, có thể
+                    tham gia xây dựng những sản phẩm công nghệ thực tế.
+                </p>
+
+            </section>
+
+        </div>
 
     </main>
 
 
-    <!-- Chân trang -->
+    <!-- CHÂN TRANG -->
+
     <footer>
         <p>© 2026 - Website cá nhân của Vũ Công Minh</p>
     </footer>
+
+
     <!-- NÚT CHUYỂN CHẾ ĐỘ SÁNG / TỐI -->
-<button class="theme-button" type="button" aria-label="Chuyển chế độ sáng tối">
-    🌙
-</button>
+
+    <button
+        class="theme-button"
+        type="button"
+        aria-label="Chuyển chế độ sáng tối"
+    >
+        🌙
+    </button>
+
+
+    <!-- JAVASCRIPT -->
+
     <script src="../js/script.js"></script>
+
 </body>
 </html>
