@@ -1127,3 +1127,160 @@ body.light-mode .hero h2 {
     display: block;
     object-fit: contain;
 }
+
+/* ===== HOẠT ĐỘNG NỔI BẬT ===== */
+
+.activity-section {
+    padding: 80px 5%;
+    text-align: center;
+}
+
+.activity-heading {
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.activity-heading h2 {
+    font-size: 36px;
+    color: #ffffff;
+    margin: 12px 0;
+}
+
+.activity-heading > p:last-child {
+    color: #aab7ca;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.activity-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.activity-card {
+    background: #17243b;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 18px;
+    overflow: hidden;
+    text-align: left;
+    transition: all 0.35s ease;
+}
+
+.activity-card:hover {
+    transform: translateY(-10px);
+    border-color: #38bdf8;
+    box-shadow: 0 15px 35px rgba(0, 180, 255, 0.18);
+}
+
+.activity-image {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+}
+
+.activity-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.activity-card:hover .activity-image img {
+    transform: scale(1.1);
+}
+
+.activity-content {
+    padding: 22px;
+}
+
+.activity-icon {
+    font-size: 30px;
+}
+
+.activity-content h3 {
+    color: #38bdf8;
+    font-size: 19px;
+    margin: 15px 0 12px;
+}
+
+.activity-content p {
+    color: #aab7ca;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .activity-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .activity-container {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-heading h2 {
+        font-size: 28px;
+    }
+
+    .activity-section {
+        padding: 50px 5%;
+    }
+}
+/* Hoạt động nổi bật - Light Mode */
+
+body.light-mode .activity-card {
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+body.light-mode .activity-heading h2 {
+    color: #1e293b;
+}
+
+body.light-mode .activity-heading > p:last-child {
+    color: #475569;
+}
+
+body.light-mode .activity-content p {
+    color: #475569;
+}
+
+/* ===== HIỆU ỨNG HOVER ẢNH ĐẠI DIỆN ===== */
+
+.about-photo {
+    animation: floating 3s ease-in-out infinite;
+    perspective: 1000px;
+}
+
+.about-photo img {
+    transition:
+        transform 0.5s ease,
+        box-shadow 0.5s ease,
+        border-color 0.5s ease;
+
+    cursor: pointer;
+}
+
+/* Khi đưa chuột vào ảnh */
+.about-photo img:hover {
+    transform: scale(1.07) translateY(-8px);
+
+    border-color: #67e8f9;
+
+    box-shadow:
+        0 0 15px rgba(56, 189, 248, 0.6),
+        0 0 35px rgba(56, 189, 248, 0.4),
+        0 20px 45px rgba(0, 0, 0, 0.3);
+}
+
+/* Hiệu ứng khi nhấn vào ảnh */
+.about-photo img:active {
+    transform: scale(1.02);
+}

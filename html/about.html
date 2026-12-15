@@ -1,26 +1,300 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Giới thiệu bản thân - Vũ Công Minh</title>
 
     <link rel="stylesheet" href="../css/index.css">
+
+    <style>
+        /* ===== TRANG GIỚI THIỆU BẢN THÂN ===== */
+
+        .about-page {
+            width: min(1150px, 90%);
+            margin: 0 auto;
+            padding: 55px 0 80px;
+        }
+
+        .about-hero {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            align-items: center;
+            gap: 45px;
+            margin-bottom: 65px;
+        }
+
+        .about-intro .welcome {
+            color: #38bdf8;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        .about-intro h1 {
+            font-size: clamp(35px, 5vw, 55px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .about-intro h1 span {
+            color: #38bdf8;
+        }
+
+        .about-intro p {
+            font-size: 17px;
+            line-height: 1.9;
+            color: var(--about-muted, #cbd5e1);
+        }
+
+        .about-photo {
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-photo img {
+            width: min(100%, 330px);
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 28px;
+            border: 3px solid #38bdf8;
+            box-shadow: 0 15px 45px rgba(56, 189, 248, 0.2);
+        }
+
+        .about-section {
+            margin-top: 65px;
+        }
+
+        .about-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .about-heading h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .about-heading p {
+            color: var(--about-muted, #cbd5e1);
+            line-height: 1.7;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .about-card {
+            background: var(--about-card, #1e293b);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+            border-radius: 18px;
+            padding: 27px;
+            transition: 0.3s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-7px);
+            border-color: #38bdf8;
+            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.12);
+        }
+
+        .about-card .card-icon {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .about-card h3 {
+            color: #38bdf8;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .about-card p {
+            line-height: 1.8;
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .skill-list {
+            display: grid;
+            gap: 13px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            line-height: 1.6;
+        }
+
+        .skill-item span:first-child {
+            color: #38bdf8;
+            font-size: 18px;
+        }
+
+        .study-timeline {
+            max-width: 750px;
+            margin: 0 auto;
+            border-left: 2px solid #38bdf8;
+            padding-left: 28px;
+        }
+
+        .timeline-item {
+            position: relative;
+            background: var(--about-card, #1e293b);
+            border-radius: 15px;
+            padding: 22px 25px;
+            margin-bottom: 22px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: #38bdf8;
+            border-radius: 50%;
+            left: -36px;
+            top: 27px;
+            box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.15);
+        }
+
+        .timeline-item h3 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item p {
+            line-height: 1.8;
+        }
+
+        .goal-box {
+            background: linear-gradient(
+                135deg,
+                rgba(14, 116, 144, 0.22),
+                rgba(30, 41, 59, 0.9)
+            );
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .goal-box .goal-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .goal-box h2 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .goal-box p {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.9;
+        }
+
+        .about-quote {
+            text-align: center;
+            margin-top: 55px;
+            padding: 25px;
+            color: #38bdf8;
+            font-size: 19px;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        /* Chế độ sáng */
+        body.light-mode .about-intro p,
+        body.light-mode .about-heading p {
+            color: #475569;
+        }
+
+        body.light-mode .about-card,
+        body.light-mode .timeline-item {
+            background: #ffffff;
+            color: #1e293b;
+            border-color: #dbeafe;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        body.light-mode .goal-box {
+            background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+            color: #1e293b;
+        }
+
+        body.light-mode .about-quote {
+            color: #0369a1;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .about-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .about-photo {
+                grid-row: 1;
+            }
+            
+
+            .about-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .about-page {
+                width: 92%;
+                padding-top: 35px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-card,
+            .goal-box {
+                padding: 22px;
+            }
+
+            .about-section {
+                margin-top: 45px;
+            }
+
+            .about-heading h2 {
+                font-size: 25px;
+            }
+
+            .study-timeline {
+                padding-left: 22px;
+            }
+
+            .timeline-item::before {
+                left: -30px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- Thanh điều hướng -->
+    <!-- THANH ĐIỀU HƯỚNG -->
     <header>
         <nav class="navbar">
 
             <div class="logo">
-    <a href="index.html">
-        <img src="../images/logo.png" alt="Logo Công Minh">
-    </a>
-</div>
+                <a href="index.html">
+                    <img src="../images/logo.png" alt="Logo Công Minh">
+                </a>
+            </div>
 
             <ul class="nav-links">
                 <li><a href="index.html">Trang chủ</a></li>
@@ -34,67 +308,240 @@
     </header>
 
 
-    <!-- Nội dung -->
+    <!-- NỘI DUNG CHÍNH -->
     <main class="about-page">
 
-        <section class="page-title">
-            <p class="welcome">GIỚI THIỆU</p>
+        <!-- GIỚI THIỆU NỔI BẬT -->
+        <section class="about-hero">
 
-            <h1>Về bản thân tôi</h1>
+            <div class="about-intro">
 
-            <p>
-                Một vài thông tin về bản thân, quá trình học tập
-                và mục tiêu trong tương lai.
-            </p>
-        </section>
+                <p class="welcome">WELCOME TO MY PROFILE</p>
 
+                <h1>
+                    Xin chào!<br>
+                    Tôi là <span>Vũ Công Minh</span>
+                </h1>
 
-        <!-- Thông tin cá nhân -->
-        <section class="info-container">
-
-            <div class="info-card">
-                <h3>👤 Thông tin cá nhân</h3>
-                <p><strong>Họ và tên:</strong> Vũ Công Minh</p>
-                <p><strong>Tuổi:</strong> 21</p>
-                <p><strong>Quê quán:</strong> Hải Phòng</p>
-                <p><strong>Trường:</strong> Đại học Hải Phòng</p>
-                <p><strong>Ngành:</strong> Công nghệ thông tin</p>
-            </div>
-
-
-            <div class="info-card">
-                <h3>💻 Kỹ năng</h3>
-                <p>• HTML & CSS</p>
-                <p>• Python</p>
-                <p>• Cơ sở dữ liệu</p>
-                <p>• Tin học văn phòng</p>
-                <p>• Làm việc nhóm</p>
-            </div>
-
-
-            <div class="info-card">
-                <h3>🎯 Mục tiêu</h3>
                 <p>
-                    Không ngừng học hỏi và nâng cao kiến thức về công nghệ thông tin.
-                    Trong tương lai, tôi mong muốn trở thành một lập trình viên
-                    có chuyên môn tốt và có thể tham gia xây dựng các sản phẩm thực tế.
+                    Chào mừng bạn đến với trang giới thiệu cá nhân của tôi.
+                    Tôi hiện đang là sinh viên ngành Công nghệ thông tin
+                    tại Đại học Hải Phòng. Đây là nơi chia sẻ những thông
+                    tin về bản thân, học tập, kỹ năng và định hướng tương lai.
                 </p>
+
+            </div>
+
+            <div class="about-photo">
+                <img src="../images/anh AI.png"
+                     alt="Ảnh đại diện Vũ Công Minh">
             </div>
 
         </section>
+
+
+        <!-- THÔNG TIN CÁ NHÂN -->
+        <section class="about-section">
+
+            <div class="about-heading">
+                <h2>👤 Thông tin cá nhân</h2>
+                <p>Những thông tin cơ bản về bản thân tôi.</p>
+            </div>
+
+            <div class="about-grid">
+
+                <div class="about-card">
+                    <div class="card-icon">🧑</div>
+                    <h3>Thông tin cơ bản</h3>
+
+                    <p><strong>Họ và tên:</strong> Vũ Công Minh</p>
+                    <p><strong>Tuổi:</strong> 21</p>
+                    <p><strong>Quê quán:</strong> Hải Phòng</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="card-icon">🎓</div>
+                    <h3>Thông tin học tập</h3>
+
+                    <p><strong>Trường:</strong> Đại học Hải Phòng</p>
+                    <p><strong>Ngành học:</strong> Công nghệ thông tin</p>
+                    <p><strong>Lĩnh vực quan tâm:</strong> Lập trình và công nghệ</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="card-icon">🌱</div>
+                    <h3>Đặc điểm cá nhân</h3>
+
+                    <p>
+                        Luôn mong muốn học hỏi thêm kiến thức mới,
+                        rèn luyện kỹ năng và phát triển bản thân
+                        trong quá trình học tập.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- KỸ NĂNG -->
+        <section class="about-section">
+
+            <div class="about-heading">
+                <h2>💻 Kỹ năng của tôi</h2>
+                <p>Một số kiến thức và kỹ năng tôi đang học tập, rèn luyện.</p>
+            </div>
+
+            <div class="about-grid">
+
+                <div class="about-card">
+                    <div class="card-icon">🌐</div>
+                    <h3>Lập trình Web</h3>
+
+                    <div class="skill-list">
+                        <div class="skill-item">
+                            <span>✓</span>
+                            <span>HTML</span>
+                        </div>
+
+                        <div class="skill-item">
+                            <span>✓</span>
+                            <span>CSS</span>
+                        </div>
+
+                        <div class="skill-item">
+                            <span>✓</span>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-card">
+                    <div class="card-icon">🐍</div>
+                    <h3>Lập trình và dữ liệu</h3>
+
+                    <div class="skill-list">
+                        <div class="skill-item">
+                            <span>✓</span>
+                            <span>Python</span>
+                        </div>
+
+                        <div class="skill-item">
+                            <span>✓</span>
+                            <span>Cơ sở dữ liệu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-card">
+                    <div class="card-icon">🤝</div>
+                    <h3>Kỹ năng khác</h3>
+
+                    <div class="skill-list">
+                        <div class="skill-item">
+                            <span>✓</span>
+                            <span>Tin học văn phòng</span>
+                        </div>
+
+                        <div class="skill-item">
+                            <span>✓</span>
+                            <span>Làm việc nhóm</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUÁ TRÌNH HỌC TẬP -->
+        <section class="about-section">
+
+            <div class="about-heading">
+                <h2>📚 Quá trình học tập</h2>
+                <p>Hành trình học tập và định hướng phát triển của tôi.</p>
+            </div>
+
+            <div class="study-timeline">
+
+                <div class="timeline-item">
+                    <h3>🏫 Giai đoạn phổ thông</h3>
+                    <p>
+                        Đây là giai đoạn tôi tích lũy những kiến thức
+                        nền tảng và chuẩn bị cho con đường học tập
+                        ở bậc đại học.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>🎓 Đại học Hải Phòng</h3>
+                    <p>
+                        Hiện tại, tôi đang theo học ngành Công nghệ
+                        thông tin tại Đại học Hải Phòng, tiếp tục
+                        trau dồi kiến thức và kỹ năng chuyên ngành.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>🚀 Định hướng tương lai</h3>
+                    <p>
+                        Tôi mong muốn tiếp tục học hỏi, nâng cao
+                        kiến thức lập trình và có cơ hội tham gia
+                        xây dựng những sản phẩm công nghệ thực tế.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MỤC TIÊU -->
+        <section class="about-section">
+
+            <div class="goal-box">
+
+                <div class="goal-icon">🎯</div>
+
+                <h2>Mục tiêu trong tương lai</h2>
+
+                <p>
+                    Tôi luôn đặt mục tiêu không ngừng học hỏi và nâng cao
+                    kiến thức về Công nghệ thông tin. Trong tương lai,
+                    tôi mong muốn trở thành một lập trình viên có chuyên
+                    môn tốt, có khả năng vận dụng kiến thức đã học để
+                    tham gia xây dựng các sản phẩm thực tế và đóng góp
+                    những giá trị tích cực cho cộng đồng.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CÂU NÓI KẾT THÚC -->
+        <div class="about-quote">
+            “Không ngừng học hỏi hôm nay để tạo nên những giá trị tốt đẹp ngày mai.”
+        </div>
 
     </main>
 
 
-    <!-- Footer -->
+    <!-- CHÂN TRANG -->
     <footer>
         <p>© 2026 - Website cá nhân của Vũ Công Minh</p>
     </footer>
-    <!-- NÚT CHUYỂN CHẾ ĐỘ SÁNG / TỐI -->
-<button class="theme-button" type="button" aria-label="Chuyển chế độ sáng tối">
-    🌙
-</button>
-    <script src="../js/script.js"></script>
-</body>
 
+
+    <!-- NÚT CHUYỂN CHẾ ĐỘ SÁNG / TỐI -->
+    <button class="theme-button"
+            type="button"
+            aria-label="Chuyển chế độ sáng tối">
+        🌙
+    </button>
+
+    <script src="../js/script.js"></script>
+
+</body>
 </html>
